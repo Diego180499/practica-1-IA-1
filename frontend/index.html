@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rutas Guatemala – Sistema de rutas interdepartamentales</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Banner de backend no disponible -->
+  <div id="bannerBackend" class="banner-backend hidden" role="alert">
+    No se puede conectar al servidor backend.
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="header-brand">
+        <h1 class="header-title">Rutas Guatemala</h1>
+        <p class="header-subtitle">Sistema de rutas interdepartamentales</p>
+      </div>
+      <div class="header-status">
+        <span id="statusDot" class="status-dot status-offline" title="Estado del servidor"></span>
+        <span id="statusLabel" class="status-label">Desconectado</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- Panel de búsqueda -->
+    <section class="card panel-busqueda">
+      <h2 class="section-title">Buscar rutas</h2>
+      <div class="busqueda-form">
+        <div class="form-group">
+          <label for="selectOrigen">Origen</label>
+          <select id="selectOrigen" aria-label="Ciudad de origen">
+            <option value="">Cargando ciudades...</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="selectDestino">Destino</label>
+          <select id="selectDestino" aria-label="Ciudad de destino">
+            <option value="">Cargando ciudades...</option>
+          </select>
+        </div>
+        <div class="busqueda-actions">
+          <button id="btnBuscarTodas" class="btn btn-primary" type="button">
+            Ver todas las rutas
+          </button>
+          <button id="btnRutaCorta" class="btn btn-primary" type="button">
+            Ruta más corta
+          </button>
+          <button id="btnLimpiar" class="btn btn-secondary" type="button">
+            Limpiar
+          </button>
+        </div>
+        <p id="tooltipMismoDestino" class="tooltip-hint hidden">
+          El origen y el destino deben ser distintos.
+        </p>
+      </div>
+    </section>
+
+    <!-- Panel de resultados -->
+    <section class="card panel-resultados">
+      <h2 class="section-title">Resultados</h2>
+      <div id="spinner" class="spinner hidden" aria-label="Cargando"></div>
+      <div id="panelResultados" class="resultados-contenido">
+        <p class="resultados-placeholder">Selecciona origen y destino para buscar rutas.</p>
+      </div>
+    </section>
+
+    <!-- Acordeón: Agregar ciudad -->
+    <section class="accordion">
+      <button class="accordion-header" type="button" aria-expanded="false" data-accordion="accordionCiudad">
+        <span>Agregar nueva ciudad</span>
+        <span class="accordion-icon" aria-hidden="true">▼</span>
+      </button>
+      <div id="accordionCiudad" class="accordion-content">
+        <form id="formCiudad" class="form-ciudad" novalidate>
+          <div class="form-group">
+            <label for="inputNombreCiudad">Nombre de la ciudad</label>
+            <input
+              type="text"
+              id="inputNombreCiudad"
+              placeholder="Ej: zacapa"
+              minlength="2"
+              autocomplete="off"
+            >
+          </div>
+          <fieldset class="conexiones-fieldset">
+            <legend>Conexiones</legend>
+            <div id="conexionesContainer" class="conexiones-container">
+              <!-- Filas dinámicas generadas por JS -->
+            </div>
+            <button id="btnAgregarConexionFila" class="btn btn-outline" type="button">
+              + Agregar otra conexión
+            </button>
+          </fieldset>
+          <button id="btnGuardarCiudad" class="btn btn-success" type="submit">
+            Guardar ciudad
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Acordeón: Agregar conexión -->
+    <section class="accordion">
+      <button class="accordion-header" type="button" aria-expanded="false" data-accordion="accordionConexion">
+        <span>Conectar ciudades existentes</span>
+        <span class="accordion-icon" aria-hidden="true">▼</span>
+      </button>
+      <div id="accordionConexion" class="accordion-content">
+        <form id="formConexion" class="form-conexion" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="selectConexionOrigen">Origen</label>
+              <select id="selectConexionOrigen" aria-label="Origen de la conexión">
+                <option value="">Seleccionar...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="selectConexionDestino">Destino</label>
+              <select id="selectConexionDestino" aria-label="Destino de la conexión">
+                <option value="">Seleccionar...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="inputDistanciaConexion">Distancia (km)</label>
+              <input
+                type="number"
+                id="inputDistanciaConexion"
+                min="1"
+                step="1"
+                placeholder="Ej: 85"
+              >
+            </div>
+          </div>
+          <button id="btnAgregarConexion" class="btn btn-success" type="submit">
+            Agregar conexión
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Práctica 1 – Inteligencia Artificial | 2026</p>
+  </footer>
+
+  <!-- Toast de notificaciones -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
